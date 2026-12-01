@@ -11,6 +11,6 @@ func main() {
 		fmt.Fprintln(w, "Hello World!")
 	})
 
-	fmt.Println("Server started at http://localhost:ryss")
-	log.Fatal(http.ListenAndServe(":ryss", nil))
+	fmt.Println("Server started at http://localhost:3333")
+	log.Fatal(http.ListenAndServe(":3333", nil))
 }
