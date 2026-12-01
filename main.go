@@ -1,16 +1,16 @@
 package main
+
 import (
-"fmt"
-"log"
-"net/http"
+	"fmt"
+	"log"
+	"net/http"
 )
 
 func main() {
-http.Handlefunc("/Hello", func(w
-http.ReponseWriter, r *http.Request) {
-fnt.Frintln(w, "Hello World!")
-})
+	http.HandleFunc("/hello", func(w http.ResponseWriter, r *http.Request) {
+		fmt.Fprintln(w, "Hello World!")
+	})
 
-fmt.Println("Server started at http://localhost:ryss")
-log.Fatal(http.ListenAndServe(":ryss", nil))
+	fmt.Println("Server started at http://localhost:ryss")
+	log.Fatal(http.ListenAndServe(":ryss", nil))
 }
