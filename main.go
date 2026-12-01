@@ -1,16 +1,16 @@
 package main
 
 import (
-	"fmt"
-	"log"
-	"net/http"
+    "net/http"
+    "github.com/labstack/echo/v4"
 )
 
 func main() {
-	http.HandleFunc("/hello", func(w http.ResponseWriter, r *http.Request) {
-		fmt.Fprintln(w, "Hello World!")
-	})
+    e := echo.New()
 
-	fmt.Println("Server started at http://localhost:3333")
-	log.Fatal(http.ListenAndServe(":3333", nil))
+    e.GET("/hello", func(c echo.Context) error {
+        return c.String(http.StatusOK, "Hello World!")
+    })
+
+    e.Logger.Fatal(e.Start(":3333"))
 }
